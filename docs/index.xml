@@ -6,10 +6,52 @@
     <description>Recent content on 黑書記事</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Apr 2025 10:52:57 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 16 Jul 2025 18:57:42 +0800</lastBuildDate>
     
         <atom:link href="https://absszero.github.io/index.xml" rel="self" type="application/rss+xml" />
     
+    
+    <item>
+      <title>html2canvas ＆ The color Function Within the :disabled Pseudo-Class</title>
+      <link>https://absszero.github.io/post/2025-07-16_html2canvas-and-the-rgba-function-within-the-disabled-pseudo-class/</link>
+      <pubDate>Wed, 16 Jul 2025 18:57:42 +0800</pubDate>
+      
+      <guid>https://absszero.github.io/post/2025-07-16_html2canvas-and-the-rgba-function-within-the-disabled-pseudo-class/</guid>
+      
+        <description>&lt;h2 id=&#34;color-function-is-not-supported&#34;&gt;color function is not supported&lt;/h2&gt;
+&lt;p&gt;最近有一個需求要將當前畫面儲存成圖片下載。於是我找到 &lt;a href=&#34;https://html2canvas.hertzen.com/&#34;&gt;html2canvas&lt;/a&gt; 這個將畫面 html 內容繪製成 canvas 內容的套件。&lt;/p&gt;
+&lt;p&gt;整合過程很順利，我一路過關斬將從 Firefox, Chrome，然後到 iPhone 裡頭的 Safari。但就在我從手機裡頭儲存圖片卻失靈了。礙於 iPhone 裡頭 Safari 不容易除錯，我改從 Macos 的 Safari 測試。結果一樣發生錯誤。並且 Console 顯示了下列錯誤：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Unhandled&lt;/span&gt; Promise &lt;span style=&#34;color:#a6e22e&#34;&gt;Rejection&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;Error&lt;span style=&#34;color:#f92672&#34;&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#a6e22e&#34;&gt;Attempting&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;to&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;parse&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;an&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;unsupported&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;color&lt;/span&gt; &lt;span style=&#34;color:#66d9ef&#34;&gt;function&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;color&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;透過追蹤代碼，我知道 html2canvas 會在渲染的時候檢查相關的 css 屬性。其中 &lt;code&gt;color function&lt;/code&gt; 無法被正確渲染。所以回頭檢查 html 代碼，確定沒有使用 color 的部分。但為何錯誤會發生在我的某個 html 元素有使用 color？&lt;/p&gt;
+&lt;h2 id=&#34;disabled-pseudo-class&#34;&gt;:disabled Pseudo-Class&lt;/h2&gt;
+&lt;p&gt;為了盡快釐清問題，我開始將部分的 html 移除，試著縮小範圍。而當我將畫面上的表單內容移除之後，功能居然正常了！為何？&lt;/p&gt;
+&lt;p&gt;更進一步，我將表單留到只剩下一個 input 元素&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-html&#34; data-lang=&#34;html&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;&lt;span style=&#34;color:#f92672&#34;&gt;input&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;name&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;phone&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;type&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;text&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;inputmode&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;numeric&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#a6e22e&#34;&gt;pattern&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;\d{11}&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#a6e22e&#34;&gt;oninput&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;this.value=this.value.replace(/[^0-9]/g,&amp;#39;&amp;#39;)&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#a6e22e&#34;&gt;disabled&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#a6e22e&#34;&gt;placeholder&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;請輸入手機&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#a6e22e&#34;&gt;minlength&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;11&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#a6e22e&#34;&gt;maxlength&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;11&amp;#34;&lt;/span&gt; /&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;由於這個元素有多個屬性使用，我逐步地刪除，直到發現把 &lt;code&gt;disabled=&amp;quot;&amp;quot;&lt;/code&gt; 移除之後功能正常了。但是，這又是為何？&lt;/p&gt;
+&lt;p&gt;由於為了避免 CSS 預設瀏覽器差異，我在最上頭使用 reset.css 重新設定 css 樣式。按理瀏覽器彼此的差異應該所剩無幾，很快地想到預設的 &lt;code&gt;:disabled&lt;/code&gt; 可能使用了 color function 定義顏色。於是我找到 &lt;a href=&#34;https://stackoverflow.com/questions/16176346/what-color-do-disabled-text-boxes-in-html-uses&#34;&gt;What color do disabled text-boxes in html uses?&lt;/a&gt; 確認了我的疑慮。&lt;/p&gt;
+&lt;p&gt;然後透過瀏覽器確認預設 &lt;code&gt;input:disabled&lt;/code&gt; 樣式是：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-css&#34; data-lang=&#34;css&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;input&lt;/span&gt;:&lt;span style=&#34;color:#a6e22e&#34;&gt;disabled&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;,&lt;/span&gt; &lt;span style=&#34;color:#f92672&#34;&gt;textarea&lt;/span&gt;:&lt;span style=&#34;color:#a6e22e&#34;&gt;disabled&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;color&lt;/span&gt;: &lt;span style=&#34;color:#a6e22e&#34;&gt;color&lt;/span&gt;(srgb &lt;span style=&#34;color:#ae81ff&#34;&gt;0.34&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0.34&lt;/span&gt; &lt;span style=&#34;color:#ae81ff&#34;&gt;0.34&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;於是我自定義了一組 css 樣式覆蓋原本的樣式：&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-css&#34; data-lang=&#34;css&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;input&lt;/span&gt;:&lt;span style=&#34;color:#a6e22e&#34;&gt;disabled&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#66d9ef&#34;&gt;color&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;#C6C6C6&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;重新執行一次之後 Safari 正常了。接著在手機上的 Safari 也順利成功。&lt;/p&gt;
+&lt;h2 id=&#34;看不見的細節&#34;&gt;看不見的細節&lt;/h2&gt;
+&lt;p&gt;這個問題，一開始認為是套件的問題。可能對 Safari 的支持不佳，於是開啟官方網站，用官網的 capture 功能擷取畫面，結果沒問題。&lt;/p&gt;
+&lt;p&gt;轉而檢查自己的 html 內容。在找不到線索的時候，才透過刪去法限縮範圍，想不到最後會在一個 &lt;code&gt;disabled&lt;/code&gt; 屬性上發現問題。&lt;/p&gt;
+&lt;p&gt;若不是該 input 元素預設即為 &lt;code&gt;disabled&lt;/code&gt;，如果是在動態切換的過程設定 &lt;code&gt;disabled&lt;/code&gt;。恐怕這次除錯會難上加難了🥲。&lt;/p&gt;
+</description>
+      
+    </item>
     
     <item>
       <title>Run PHPUnit coverage with Github action</title>
@@ -1864,87 +1906,6 @@ Summary - Lines: 90.93% | Methods: 75.71%
     }
 }
 &lt;/code&gt;&lt;/pre&gt;</description>
-      
-    </item>
-    
-    <item>
-      <title>Prism 建立 API Server</title>
-      <link>https://absszero.github.io/post/2020-02-06_prism-%E5%BB%BA%E7%AB%8B-api-server/</link>
-      <pubDate>Thu, 06 Feb 2020 15:01:03 +0800</pubDate>
-      
-      <guid>https://absszero.github.io/post/2020-02-06_prism-%E5%BB%BA%E7%AB%8B-api-server/</guid>
-      
-        <description>&lt;h2 id=&#34;why-prism&#34;&gt;Why Prism&lt;/h2&gt;
-&lt;p&gt;撰寫一份 API 文件有許多方式，其中一種是根據 &lt;code&gt;OpenAPI&lt;/code&gt; 規範。而在完成 API 規劃後通常搭配如 &lt;code&gt;Swagger UI&lt;/code&gt; 將規範文件變成容易閱讀 API 文件。&lt;/p&gt;
-&lt;p&gt;但前端人員在真實 API 拿到之前，為了不用等待後端人員，必須有一個假的 API Server 以方便開發串接。通常會用像是 &lt;code&gt;json-server&lt;/code&gt; 之類的工具，根據 API 規範自行建立假 json 資料，並建立起一個假的 API Server。&lt;/p&gt;
-&lt;p&gt;該方式主要問題在於，開發人員需要將 API 規範中的範例擷取出來，收集成一個完整的 json 檔案餵給 json-server。但當 API 規範趨於複雜，花在假 API Sever 便越來越多。&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;Prism&lt;/code&gt;，一個透過 OpenAPI 規範產生假 API Server 的工具便油然而生。&lt;/p&gt;
-&lt;h2 id=&#34;how-to-install&#34;&gt;How to Install&lt;/h2&gt;
-&lt;p&gt;安裝 Prism 可以透過 &lt;code&gt;npm&lt;/code&gt; 的方式安裝，或使用官方提供的 Docker Image。&lt;/p&gt;
-&lt;h3 id=&#34;透過-npm&#34;&gt;透過 npm&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;npm install -g @stoplight/prism-cli
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;透過-docker&#34;&gt;透過 Docker&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;docker pull stoplight/prism:3
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;how-to-use&#34;&gt;How to Use&lt;/h2&gt;
-&lt;h3 id=&#34;透過-prism-指令&#34;&gt;透過 &lt;code&gt;prism&lt;/code&gt; 指令&lt;/h3&gt;
-&lt;p&gt;如果是透過 npm 安裝 prism，可以藉由底下方式啟動 API Server。啟動一個監聽任何 IP 來源(&lt;code&gt;-h 0.0.0.0&lt;/code&gt;)，以及 Port 為 4010(&lt;code&gt;-p 4010&lt;/code&gt;)，並由 prism 動態產生假資料(&lt;code&gt;-d&lt;/code&gt;) 的 API Server。&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;prism mock-h 0.0.0.0 -p &lt;span style=&#34;color:#ae81ff&#34;&gt;4010&lt;/span&gt; -d https://raw.githack.com/OAI/OpenAPI-Specification/master/examples/v3.0/petstore-expanded.yaml
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# 也可以給定本地端檔案&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;prism mock-h 0.0.0.0 -p &lt;span style=&#34;color:#ae81ff&#34;&gt;4010&lt;/span&gt; -d /tmp/petstore.yaml
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;透過-docker-1&#34;&gt;透過 Docker&lt;/h3&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#75715e&#34;&gt;# 假設 file.yaml 在當前的目錄位置，需要掛載當前目錄成為 Docker 的一個 volume&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;docker run --init --rm -it -v &lt;span style=&#34;color:#66d9ef&#34;&gt;$(&lt;/span&gt;pwd&lt;span style=&#34;color:#66d9ef&#34;&gt;)&lt;/span&gt;:/tmp -P stoplight/prism:3 mock -h 0.0.0.0 &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;/tmp/file.yaml&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id=&#34;multiple-api-servers&#34;&gt;Multiple API Servers&lt;/h2&gt;
-&lt;p&gt;當擁有多個 API 規範之後，為了將每一個檔案搭建成 API Server。可以利用 &lt;code&gt;docker-compose&lt;/code&gt; 搭配網站伺服器進行 &lt;code&gt;反向代理（reverse proxy）&lt;/code&gt; 來實現。&lt;/p&gt;
-&lt;p&gt;假設目的是建立兩個 API Server，分別指向網址 &lt;a href=&#34;http://api.test/api-1/&#34;&gt;http://api.test/api-1/&lt;/a&gt; 與 網址 &lt;a href=&#34;http://api.test/api-2/&#34;&gt;http://api.test/api-2/&lt;/a&gt; 。&lt;/p&gt;
-&lt;h3 id=&#34;docker-compose-產生-api-server&#34;&gt;docker-compose 產生 API Server&lt;/h3&gt;
-&lt;p&gt;當前目錄結構假設為&lt;/p&gt;
-&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;/home/api-docs
-└── api-1.yaml
-└── api-2.yaml
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;在 &lt;code&gt;/home/api-docs&lt;/code&gt;  新增檔案  &lt;code&gt;docker-compose.yaml&lt;/code&gt; ，確保兩台 API Server 各使用不同的 Port。以這個例子分別為 &lt;code&gt;4010&lt;/code&gt; 與 &lt;code&gt;4011&lt;/code&gt;。&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-yaml&#34; data-lang=&#34;yaml&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;version&lt;/span&gt;: &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#39;3&amp;#39;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;services&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;prism_1&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;restart&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;unless-stopped&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;stoplight/prism:3&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    - &lt;span style=&#34;color:#ae81ff&#34;&gt;/home/api-docs:/tmp&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;command&lt;/span&gt;: &amp;gt;&lt;span style=&#34;color:#e6db74&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;      mock -p 4010 --host 0.0.0.0 &amp;#34;tmp/api-1.yaml&amp;#34;&lt;/span&gt;      
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;4010:4010&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#f92672&#34;&gt;prism_2&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;restart&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;unless-stopped&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;image&lt;/span&gt;: &lt;span style=&#34;color:#ae81ff&#34;&gt;stoplight/prism:3&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;volumes&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    - &lt;span style=&#34;color:#ae81ff&#34;&gt;/home/api-docs:/tmp&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;command&lt;/span&gt;: &amp;gt;&lt;span style=&#34;color:#e6db74&#34;&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#e6db74&#34;&gt;      mock -p 4011 --host 0.0.0.0 &amp;#34;tmp/api-2.yaml&amp;#34;&lt;/span&gt;      
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#f92672&#34;&gt;ports&lt;/span&gt;:
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    - &lt;span style=&#34;color:#e6db74&#34;&gt;&amp;#34;4011:4011&amp;#34;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;透過指令 &lt;code&gt;docker-compose up&lt;/code&gt; 將 API Server 啟動。&lt;/p&gt;
-&lt;h3 id=&#34;apache-設定反向代理&#34;&gt;Apache 設定反向代理&lt;/h3&gt;
-&lt;p&gt;假設目前已設定好一組 vhost 針對 &lt;a href=&#34;http://api.test&#34;&gt;http://api.test&lt;/a&gt;，先確保 &lt;code&gt;mod_proxy&lt;/code&gt; 以及 &lt;code&gt;mod_proxy_http&lt;/code&gt; 模組已載入。並根據底下情況設定 vhost&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;&#34;&gt;&lt;code class=&#34;language-apacheconf&#34; data-lang=&#34;apacheconf&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;VirtualHost&lt;/span&gt; &lt;span style=&#34;color:#e6db74&#34;&gt;*:80&lt;/span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;&amp;gt;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ServerName api.test
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ProxyPreserveHost &lt;span style=&#34;color:#66d9ef&#34;&gt;On&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# api-1 的反向代理&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ProxyPass &lt;span style=&#34;color:#e6db74&#34;&gt;/api-1&lt;/span&gt; http://127.0.0.1:4010/
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ProxyPassReverse &lt;span style=&#34;color:#e6db74&#34;&gt;/api-1&lt;/span&gt; http://127.0.0.1:4010/
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#75715e&#34;&gt;# api-2 的反向代理&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ProxyPass &lt;span style=&#34;color:#e6db74&#34;&gt;/api-2&lt;/span&gt; http://127.0.0.1:4011/
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    ProxyPassReverse &lt;span style=&#34;color:#e6db74&#34;&gt;/api-2&lt;/span&gt; http://127.0.0.1:4011/
-&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#f92672&#34;&gt;&amp;lt;/VirtualHost&amp;gt;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;重新啟動網站伺服器之後瀏覽網址 &lt;a href=&#34;http://api.test/api-1/&#34;&gt;http://api.test/api-1/&lt;/a&gt; 與 網址 &lt;a href=&#34;http://api.test/api-2/&#34;&gt;http://api.test/api-2/&lt;/a&gt; 。&lt;/p&gt;
-&lt;h2 id=&#34;參考&#34;&gt;參考&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&#34;https://github.com/guzzle/guzzle-services&#34;&gt;https://github.com/guzzle/guzzle-services&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&#34;https://stoplight.io/p/docs/gh/stoplightio/prism/docs/guides/multiple-documents.md&#34;&gt;https://stoplight.io/p/docs/gh/stoplightio/prism/docs/guides/multiple-documents.md&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-</description>
       
     </item>
     
