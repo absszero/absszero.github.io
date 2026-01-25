@@ -259,4 +259,4 @@ $this->client
 
 但實際上串不下去….
 
-![Screenshot 2026-01-08 at 16.40.26.png](2026-01-15-microsoft-graph-api-for-accessing-excel/Screenshot-2026-01-08_at_16.40.26.png)
+![Screenshot 2026-01-08 at 16.40.26.png](/2026-01-15-microsoft-graph-api-for-accessing-excel/Screenshot-2026-01-08-at-16.40.26.png)
