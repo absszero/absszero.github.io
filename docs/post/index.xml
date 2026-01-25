@@ -6,8 +6,29 @@
     <description>Recent content in Posts on 黑書記事</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Jul 2025 18:57:42 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 15 Jan 2026 13:59:48 +0800</lastBuildDate>
     <atom:link href="https://absszero.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Microsoft Graph API 存取 Excel</title>
+      <link>https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/</link>
+      <pubDate>Thu, 15 Jan 2026 13:59:48 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/</guid>
+      <description>目標 透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。 流程 註冊企業應用程式 (Enterprise applications) 授權企業應用程式存取特定檔案 API 呼叫操作 註冊企業應用程式 https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/ 注意 註冊 跟 新增 不同，這邊需</description>
+    </item>
+    <item>
+      <title>SPA 部署，新舊版靜態資源管理</title>
+      <link>https://absszero.github.io/post/2025-10-26_spa-depolyment-static-resources-management/</link>
+      <pubDate>Sun, 26 Oct 2025 13:47:28 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2025-10-26_spa-depolyment-static-resources-management/</guid>
+      <description>由於前端頁面每次在發佈一版的時候， JS 打包器會自動產生新的雜湊檔案（ /assets/index-BYVyqdnB.css ），然後舊的雜湊檔案就會隨著部署而消失。當用戶還在瀏覽頁面的同時，如果有</description>
+    </item>
+    <item>
+      <title>Github 建立私有 Composer Package</title>
+      <link>https://absszero.github.io/post/2025-09-18_privare-composer-package/</link>
+      <pubDate>Thu, 18 Sep 2025 13:44:56 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2025-09-18_privare-composer-package/</guid>
+      <description>過去建立的 composer package 都是以開源為基礎放在 github 的開放專案，但這次是需要在公司內部建立一個共用的套件包。包括在執行測試跟安裝上都踩到一些新的坑。 為單元測</description>
+    </item>
     <item>
       <title>html2canvas ＆ The color Function Within the :disabled Pseudo-Class</title>
       <link>https://absszero.github.io/post/2025-07-16_html2canvas-and-the-rgba-function-within-the-disabled-pseudo-class/</link>
@@ -28,6 +49,13 @@
       <pubDate>Sat, 15 Feb 2025 17:09:20 +0800</pubDate>
       <guid>https://absszero.github.io/post/2025-02-15_upgrade-to-laravel-11-from-10/</guid>
       <description>去年五月將一個舊專案改寫成 Laravel。礙於當時的 PHP 版本只能維持在 8.1，所以最終沒能直接使用 Laravel 11。而今年在一番討論之後，決定各自升級手</description>
+    </item>
+    <item>
+      <title>Meta Insight</title>
+      <link>https://absszero.github.io/post/2024-12-19-meta-insight/</link>
+      <pubDate>Thu, 19 Dec 2024 13:14:41 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2024-12-19-meta-insight/</guid>
+      <description>最近有一個需求，之前我們每天會去查看張貼在 IG 以及 Facebook 粉絲專頁貼文的觸及率。需要每天觀察，主要是 Meta Business Suite 所提供的是一個累積數字，為了能夠記錄每天的</description>
     </item>
     <item>
       <title>Set Bing Wallpaper After Login on Macos</title>
@@ -119,34 +147,6 @@
       <pubDate>Fri, 22 Dec 2023 10:17:33 +0800</pubDate>
       <guid>https://absszero.github.io/post/2023-12-22_laravel-goto-open-all-lanaguage-files/</guid>
       <description>十月的時候我從 Github 收到一個功能請求，希望能夠在 Laravel Goto for Sublime Text 實現選取語系的 key ，然後開啟所有對應語系檔在新視窗上面。實作過程並不特別困難。原理是檢索</description>
-    </item>
-    <item>
-      <title>Laravel Command Class Name</title>
-      <link>https://absszero.github.io/post/2023-10-31_laravel-command-classname/</link>
-      <pubDate>Tue, 31 Oct 2023 11:31:24 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-10-31_laravel-command-classname/</guid>
-      <description>Why 隨著 Laravel 開發的指令越多，要記得每一個指令的檔案位置也相對困難。由於從指令列執行 artisn list 只顯示每個指令所設定的 signature 屬性，但不曉得對應的檔案名稱。只期</description>
-    </item>
-    <item>
-      <title>VSCode Extension Development, Run Single Test</title>
-      <link>https://absszero.github.io/post/2023-09-22_vsce-extension-dev-add-test-single-test/</link>
-      <pubDate>Fri, 22 Sep 2023 10:17:33 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-09-22_vsce-extension-dev-add-test-single-test/</guid>
-      <description>隨著 VSCode 開發 Extension 愈趨複雜，相關的單元測試也越來越多。每次增加一個方法以及相對測試，整個套件的測試都得重新執行一遍。為了更有效率的進行開發，目前要</description>
-    </item>
-    <item>
-      <title>開發踩坑, Laravel Goto for Sublime Text, Goto Middleware</title>
-      <link>https://absszero.github.io/post/2023-09-19_sublime-laravel-goto-middleware-development/</link>
-      <pubDate>Tue, 19 Sep 2023 10:27:48 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-09-19_sublime-laravel-goto-middleware-development/</guid>
-      <description>Laravel Goto for VSCode 的 Middleware 轉跳功能完成後。隨後也逐步在 Laravel Goto for Sublime Text 把相同轉跳功能實做出來。正規表達式可以從 VSCode 研究結果套用，所以開發上還算快速。而且 Sublime Text Package 使用</description>
-    </item>
-    <item>
-      <title>PHPUnit TearDown &amp; register_shutdown_function</title>
-      <link>https://absszero.github.io/post/2023-03-25_phpunit-teardown--register_shutdown_function/</link>
-      <pubDate>Sat, 25 Mar 2023 19:40:00 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-03-25_phpunit-teardown--register_shutdown_function/</guid>
-      <description>WHAT 近期在開發 Laravel Log 相關套件。於是利用 orchestra/testbench 作為開發套件的工具。但是當所有測試都正常執行之後，結尾卻意外發生錯誤。 PHP Fatal error: Uncaught ReflectionException: Class config does not exist 原本這個問題以</description>
     </item>
   </channel>
 </rss>

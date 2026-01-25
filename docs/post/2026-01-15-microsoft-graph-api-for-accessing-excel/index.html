@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  itemscope
+  itemtype="http://schema.org/WebPage"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>
+          Microsoft Graph API 存取 Excel - 黑書記事
+        </title>
+    
+
+<meta name="renderer" content="webkit" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes"/>
+
+<meta name="MobileOptimized" content="width"/>
+<meta name="HandheldFriendly" content="true"/>
+
+
+<meta name="applicable-device" content="pc,mobile">
+
+<meta name="theme-color" content="#f8f5ec" />
+<meta name="msapplication-navbutton-color" content="#f8f5ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="#f8f5ec">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="author" content="absszero" />
+  <meta name="description" content="目標 透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。 流程 註冊企業應用程式 (Enterprise applications) 授權企業應用程式存取特定檔案 API 呼叫操作 註冊企業應用程式 https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/ 注意 註冊 跟 新增 不同，這邊需" />
+<meta name="keywords" content="Microsoft, Graph API, Excel" />
+
+
+
+
+
+
+
+<meta name="generator" content="Hugo 0.127.0" />
+
+
+<link rel="canonical" href="https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/" />
+
+
+
+
+
+<link rel="icon" href="/favicon.ico" />
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/sass/jane.min.d8d87b982993a745e5e7b6a6cbf257be8c3e82aab5e485f0908ad7e6c3501ab2.css" integrity="sha256-2Nh7mCmTp0Xl57amy/JXvow&#43;gqq15IXwkIrX5sNQGrI=" media="screen" crossorigin="anonymous">
+
+
+
+
+
+
+
+<meta property="og:url" content="https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/">
+  <meta property="og:site_name" content="黑書記事">
+  <meta property="og:title" content="Microsoft Graph API 存取 Excel">
+  <meta property="og:description" content="目標 透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。 流程 註冊企業應用程式 (Enterprise applications) 授權企業應用程式存取特定檔案 API 呼叫操作 註冊企業應用程式 https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/ 注意 註冊 跟 新增 不同，這邊需">
+  <meta property="og:locale" content="en">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="post">
+    <meta property="article:published_time" content="2026-01-15T13:59:48+08:00">
+    <meta property="article:modified_time" content="2026-01-15T13:59:48+08:00">
+
+  <meta itemprop="name" content="Microsoft Graph API 存取 Excel">
+  <meta itemprop="description" content="目標 透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。 流程 註冊企業應用程式 (Enterprise applications) 授權企業應用程式存取特定檔案 API 呼叫操作 註冊企業應用程式 https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/ 注意 註冊 跟 新增 不同，這邊需">
+  <meta itemprop="datePublished" content="2026-01-15T13:59:48+08:00">
+  <meta itemprop="dateModified" content="2026-01-15T13:59:48+08:00">
+  <meta itemprop="wordCount" content="2041">
+  <meta itemprop="keywords" content="Microsoft,Graph API,Excel">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Microsoft Graph API 存取 Excel">
+  <meta name="twitter:description" content="目標 透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。 流程 註冊企業應用程式 (Enterprise applications) 授權企業應用程式存取特定檔案 API 呼叫操作 註冊企業應用程式 https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/ 注意 註冊 跟 新增 不同，這邊需">
+
+<!--[if lte IE 9]>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/classlist/1.1.20170427/classList.min.js"></script>
+<![endif]-->
+
+<!--[if lt IE 9]>
+  <script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script>
+<![endif]-->
+
+
+  
+    
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z1H3QRTPM"></script>
+      <script>
+        var doNotTrack = false;
+        if ( false ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-2Z1H3QRTPM');
+        }
+      </script>
+    
+  
+
+
+
+
+  </head>
+  <body>
+    <div id="back-to-top"></div>
+
+    <div id="mobile-navbar" class="mobile-navbar">
+  <div class="mobile-header-logo">
+    <a href="/" class="logo">I'm fine thank you</a>
+  </div>
+  <div class="mobile-navbar-icon">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
+<nav id="mobile-menu" class="mobile-menu slideout-menu">
+  <ul class="mobile-menu-list">
+    <li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/">Home</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/post/">Archives</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/tags/">Tags</a>
+          
+        
+      </li><li class="mobile-menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/categories/">Categories</a>
+          
+        
+      </li>
+    
+
+    
+  </ul>
+</nav>
+
+
+    
+      
+
+
+
+
+
+
+  <link rel="stylesheet" href="/lib/photoswipe/photoswipe.min.css" />
+  <link rel="stylesheet" href="/lib/photoswipe/default-skin/default-skin.min.css" />
+
+
+
+
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+<div class="pswp__bg"></div>
+
+<div class="pswp__scroll-wrap">
+    
+    <div class="pswp__container">
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+    </div>
+    
+    <div class="pswp__ui pswp__ui--hidden">
+    <div class="pswp__top-bar">
+      
+      <div class="pswp__counter"></div>
+      <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+      <button class="pswp__button pswp__button--share" title="Share"></button>
+      <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+      <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+      
+      
+      <div class="pswp__preloader">
+        <div class="pswp__preloader__icn">
+          <div class="pswp__preloader__cut">
+            <div class="pswp__preloader__donut"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+      <div class="pswp__share-tooltip"></div>
+    </div>
+    <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+    </button>
+    <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+    </button>
+    <div class="pswp__caption">
+      <div class="pswp__caption__center"></div>
+    </div>
+    </div>
+    </div>
+</div>
+
+    
+
+    
+
+    
+
+
+    <header id="header" class="header">
+      <div class="logo-wrapper">
+  <a href="/" class="logo">
+    
+      I'm fine thank you
+    
+  </a>
+</div>
+
+<nav class="site-navbar">
+  <ul id="menu" class="menu">
+    
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/">Home</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/post/">Archives</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/tags/">Tags</a>
+          
+
+        
+
+      </li>
+    
+        <li class="menu-item">
+        
+          
+          
+            <a class="menu-item-link" href="https://absszero.github.io/categories/">Categories</a>
+          
+
+        
+
+      </li>
+    
+
+    
+    
+
+    
+  </ul>
+</nav>
+
+    </header>
+
+    <div id="mobile-panel">
+      <main id="main" class="main bg-llight wallpaper">
+        <div class="content-wrapper">
+    <div id="content" class="content">
+      <article class="post">
+        
+        <header class="post-header">
+          <h1 class="post-title">Microsoft Graph API 存取 Excel</h1>
+          
+
+          <div class="post-meta">
+  <div class="post-meta-author">
+    by
+      absszero
+    
+  </div>
+
+  <div class="post-meta-time">
+    <time datetime="2026-01-15">
+      2026-01-15
+    </time>
+  </div>
+
+  
+
+
+  <div class="post-meta__right">
+    
+
+    
+
+
+    
+    
+
+
+    
+    
+  </div>
+</div>
+
+        </header>
+
+        
+        <div class="post-content">
+          <h1 id="目標">目標</h1>
+<p>透過 API 存取讀寫 SharePoint 裡頭的 Excel 文件。</p>
+<h1 id="流程">流程</h1>
+<ol>
+<li>註冊企業應用程式 (Enterprise applications)</li>
+<li>授權企業應用程式存取特定檔案</li>
+<li>API 呼叫操作</li>
+</ol>
+<h1 id="註冊企業應用程式">註冊企業應用程式</h1>
+<p><a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/">https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/CreateApplicationBlade/isMSAApp/</a></p>
+<p>注意 <code>註冊</code> 跟 <code>新增</code> 不同，這邊需要的是 <code>註冊</code>。 新增比較類似把別人做好的應用程式，加到自己的企業當中。</p>
+<h2 id="取得-application-client-id-以及-directory-tenant-id">取得 Application (client) ID 以及 Directory (tenant) ID</h2>
+<p>註冊完成之後，<a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Overview/">Overview</a> 可以看到各種必要資訊。</p>
+<p>最重要的是取得 Application (client) ID 以及 Directory (tenant) ID，是一串 UUID</p>
+<p><code>xxxxxxx-36d7-xxxxx-9001-1eb3513b5c9c</code></p>
+<h2 id="申請憑證金鑰">申請憑證金鑰</h2>
+<p>透過 <a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/Credentials/">Certificates &amp; secrets</a> 申請憑證金鑰，注意金鑰有效期限最長就 24 個月。然後金鑰當下要記下來，無法回頭重新查看。</p>
+<h2 id="要求權限">要求權限</h2>
+<p>在 <a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationMenuBlade/~/CallAnAPI/">API permissions</a> 添加需要的權限，目前只需要針對特定檔案做存取。所以我們只需要 <code>Files.SelectedOperations.Selected</code> 權限就足夠了。</p>
+<p>設定需要的權限之後，接著要請 M365 管理員協助授權權限（Grant admin consent）</p>
+<h2 id="目前為止">目前為止</h2>
+<p>完成到這個階段，我們應該持有三個必要的變數</p>
+<ul>
+<li>Directory ID(Tenant ID)</li>
+<li>Application ID(Client ID)</li>
+<li>Credential (Client Secret)</li>
+</ul>
+<h1 id="授權企業應用程式存取特定檔案">授權企業應用程式存取特定檔案</h1>
+<p>我們的 Excel 放在 SharePoint 底下的文件裡頭，為了從 SitePoint 取得這些檔案。首先我們需要知道該 SharePoint 站點的 site id，然後查找裡頭的檔案，並透過 API 設定授權給剛剛申請的企業應用程式。</p>
+<h2 id="graph-explorer">Graph Explorer</h2>
+<p>由於上述這些都需要透過 API 操作取得，我們可以利用 Graph Explorer 方便的調用需要的 API。並且用自己的身份帳號登入，他會自動用帳號生成權杖，進行 API 存取。
+<a href="https://developer.microsoft.com/en-us/graph/graph-explorer">https://developer.microsoft.com/en-us/graph/graph-explorer</a></p>
+<p>Modify Permissions 頁籤的功能，是方便授權特定的 API，例如我在網址列輸入 <a href="https://graph.microsoft.com/v1.0/sites/%7Bsite-id%7D">https://graph.microsoft.com/v1.0/sites/{site-id}</a> ，切換到該頁籤，它就會提示可能需要用到的權限。</p>
+<p><img alt="Screenshot-2026-01-08-at-15.48.28.png" src="/2026-01-15-microsoft-graph-api-for-accessing-excel/Screenshot-2026-01-08-at-15.48.28.png"></p>
+<h2 id="取得-site-id">取得 Site ID</h2>
+<p>GET <a href="https://graph.microsoft.com/v1.0/sites/">https://graph.microsoft.com/v1.0/sites/</a> <code>yourcompany.sharepoint.com/sites/your_site</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;@odata.context&#34;</span>: <span style="color:#e6db74">&#34;https://graph.microsoft.com/v1.0/$metadata#sites/$entity&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;createdDateTime&#34;</span>: <span style="color:#e6db74">&#34;2026-01-05T05:54:13.853Z&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;description&#34;</span>: <span style="color:#e6db74">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;yourcompany.sharepoint.com,b623461c-40cd-893f-a6d5-12341ed52f95,14abcdeeba-f89c-4fc9-a1bd-45678e342106&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;lastModifiedDateTime&#34;</span>: <span style="color:#e6db74">&#34;2026-01-08T07:41:12Z&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;name&#34;</span>: <span style="color:#e6db74">&#34;your_site&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;webUrl&#34;</span>: <span style="color:#e6db74">&#34;https://yourcompany.sharepoint.com/sites/your_site&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;displayName&#34;</span>: <span style="color:#e6db74">&#34;YOUR SITE&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;root&#34;</span>: {},
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;siteCollection&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;hostname&#34;</span>: <span style="color:#e6db74">&#34;yourcompany.sharepoint.com&#34;</span>
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>完整的 ID 是 <strong><code>yourcompany.sharepoint.com,b623461c-40cd-893f-a6d5-12341ed52f95,14abcdeeba-f89c-4fc9-a1bd-45678e342106</code></strong> ，但實際測試你可以僅僅帶上 <strong><code>b623461c-40cd-893f-a6d5-12341ed52f95</code></strong></p>
+<h2 id="查看文件權限以及分享情況">查看文件權限以及分享情況</h2>
+<p>查找文件有兩種方式，一種是帶上文件的 ID 以及所在文件的 Drive ID，組合成類似底下路徑
+(前提是需要知道 文件 ID 以及 Drive ID)</p>
+<p><code>https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drives/b!HEYStj-JzUCm1RAPHtUvlbru_xSc-MlPob0eCE40IQY02rH_QhtLTJYag5do3haV/items/01HVQC2HQI6AUMUON77REY3QTDQEJICMM4/</code></p>
+<p>又或者用 PATH 的方式尋找</p>
+<p><code>https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/我的檔案.xlsx</code></p>
+<p>這邊我們用 PATH 方式查找，可以得到如下結果</p>
+<p>GET <a href="https://graph.microsoft.com/v1.0/sites/%60b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/">https://graph.microsoft.com/v1.0/sites/`b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/</a>我的檔案.xlsx:/permissions`</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;@odata.context&#34;</span>: <span style="color:#e6db74">&#34;https://graph.microsoft.com/v1.0/$metadata#sites(&#39;b623461c-40cd-893f-a6d5-12341ed52f95&#39;)/drive/root/permissions&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;@microsoft.graph.tips&#34;</span>: <span style="color:#e6db74">&#34;Use $select to choose only the properties your app needs, as this can lead to performance improvements. For example: GET sites(&#39;&lt;guid&gt;&#39;)/drive/root/permissions?$select=expirationDateTime,grantedTo&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;value&#34;</span>: [
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;5biz5qy-IOaTgeacieS6ug&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;roles&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;owner&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;shareId&#34;</span>: <span style="color:#e6db74">&#34;5biz5qy-IOaTgeacieS6ug&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;grantedToV2&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;siteGroup&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;displayName&#34;</span>: <span style="color:#e6db74">&#34;YOUR_SITE 擁有人&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;3&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;loginName&#34;</span>: <span style="color:#e6db74">&#34;YOUR_SITE 擁有人&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;grantedTo&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;user&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;displayName&#34;</span>: <span style="color:#e6db74">&#34;YOUR_SITE 擁有人&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#960050;background-color:#1e0010">........</span>
+</span></span><span style="display:flex;"><span>   ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="授權企業應用程式存取">授權企業應用程式存取</h2>
+<p>POST <a href="https://graph.microsoft.com/v1.0/sites/%60b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/">https://graph.microsoft.com/v1.0/sites/`b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/</a>我的檔案.xlsx:/permissions`</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;roles&#34;</span>: [
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;write&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;grantedTo&#34;</span>: {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;application&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;982664be-36d7-4355-9001-1eb3513b5c9c&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>完成之後，透過上一個步驟，可以發現多了</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;aTowaS50fG1zLnNwLmV4dHw5ODI2NjRiZS0zNmQ3LTQzNTUtOTAwMS0xZWIzNTEzYjVjOWNANjZkMTcwMGYtYzgzNC00YWI5LWIwODItYmE1NDFkZjFlYTJi&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;roles&#34;</span>: [
+</span></span><span style="display:flex;"><span>                <span style="color:#e6db74">&#34;write&#34;</span>
+</span></span><span style="display:flex;"><span>            ],
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;grantedToV2&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;application&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;982664be-36d7-4355-9001-1eb3513b5c9c&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            },
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;grantedTo&#34;</span>: {
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;application&#34;</span>: {
+</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;id&#34;</span>: <span style="color:#e6db74">&#34;982664be-36d7-4355-9001-1eb3513b5c9c&#34;</span>
+</span></span><span style="display:flex;"><span>                }
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span></code></pre></div><h1 id="excel-table">Excel Table</h1>
+<p>Excel 提供一個優雅管理儲存格的功能  <code>Table</code>。</p>
+<p>它可以讓你的一群儲存格有自己的標題列，並且方便做計算、過濾等功能。</p>
+<p>但對於開發最重要的，每一個表格有一個名稱。<a href="https://yourcompany.sharepoint.com/:x:/r/sites/your_site/_layouts/15/Doc.aspx?sourcedoc=%7BCA28F008-BF39-49FC-8DC2-63811281319C%7D&file=%E6%A5%AD%E5%8B%99%E8%A8%98%E9%BB%9E%E7%A8%BD%E6%A0%B8%E8%A1%A8%20-%20%E6%B8%AC%E8%A9%A6.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1">我們可以指定名稱</a>，將資料自動地插入表格，而不用指定儲存格的位置！</p>
+<h1 id="api-呼叫操作">API 呼叫操作</h1>
+<p>接下來我們要透過程式呼叫 API。</p>
+<h2 id="前菜">前菜</h2>
+<p>安裝 SDK</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>php composer microsoft/microsoft-graph
+</span></span></code></pre></div><h2 id="主餐">主餐</h2>
+<p>透過 <code>ClientCredentialContext</code> 取得 Access Token，然後 <code>GraphServiceClient</code> 執行相關的 API 呼叫。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span>$tokenRequestContext <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">ClientCredentialContext</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;tenantId&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;clientId&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;clientSecret&#39;</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>$client <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">GraphServiceClient</span>($tokenRequestContext);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 假設你要存取的 API
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// GET https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables(&#39;MyTable&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span>$client
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">sites</span>()
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">withUrl</span>(<span style="color:#e6db74">&#34;https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables(&#39;MyTable&#39;)&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">get</span>()
+</span></span><span style="display:flex;"><span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">wait</span>();
+</span></span></code></pre></div><h2 id="甜點">甜點</h2>
+<p>實際上為了能掌握調用 API 的情況並做紀錄。會取出底層呼叫 API 請求的轉接類，自行發送 GET POST PATCH DELETE 請求。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span>$requestInfo <span style="color:#f92672">=</span> <span style="color:#66d9ef">new</span> <span style="color:#a6e22e">RequestInformation</span>();
+</span></span><span style="display:flex;"><span>$requestInfo<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">httpMethod</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">HttpMethod</span><span style="color:#f92672">::</span><span style="color:#a6e22e">GET</span>;
+</span></span><span style="display:flex;"><span>$requestInfo<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">setUri</span>(<span style="color:#e6db74">&#34;https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables(&#39;MyTable&#39;)&#34;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>$response <span style="color:#f92672">=</span> $client
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">getRequestAdapter</span>()
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">sendPrimitiveAsync</span>($requestInfo, <span style="color:#a6e22e">StreamInterface</span><span style="color:#f92672">::</span><span style="color:#a6e22e">class</span>)
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">wait</span>();
+</span></span></code></pre></div><h3 id="將資料附加到-excel">將資料附加到 Excel</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span>$this<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">service</span><span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">post</span>(
+</span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;sites/</span><span style="color:#e6db74">$siteId</span><span style="color:#e6db74">/drive/root:/</span><span style="color:#e6db74">$path</span><span style="color:#e6db74">/workbook/tables(&#39;</span><span style="color:#e6db74">$tableName</span><span style="color:#e6db74">&#39;)/rows/add&#34;</span>,
+</span></span><span style="display:flex;"><span>[
+</span></span><span style="display:flex;"><span>   [
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;Hello&#39;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;World&#39;</span>
+</span></span><span style="display:flex;"><span>   ]
+</span></span><span style="display:flex;"><span>]);
+</span></span></code></pre></div><h2 id="表格結構化參照">表格結構化參照</h2>
+<p>當我需要參考同一列資料，但我不知道該列的儲存格座標，透過 <code>[@標題名稱]</code> 參照。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">=</span><span style="color:#a6e22e">IFERROR</span>(<span style="color:#a6e22e">VLOOKUP</span>([<span style="color:#f92672">@</span><span style="color:#a6e22e">扣款項目</span>], <span style="color:#a6e22e">扣款金額</span><span style="color:#f92672">!</span><span style="color:#a6e22e">C</span><span style="color:#f92672">:</span><span style="color:#a6e22e">D</span>, <span style="color:#ae81ff">2</span>, <span style="color:#66d9ef">FALSE</span>), <span style="color:#e6db74">&#34;&#34;</span>)
+</span></span></code></pre></div><h1 id="踩坑">踩坑</h1>
+<p>事實上 SDK 文件不是很友善，給的範例也是少之又少。 SDK 給的範例是可以串接參數</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-php" data-lang="php"><span style="display:flex;"><span>$this<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">client</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">sites</span>()
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">bySiteId</span>(<span style="color:#e6db74">&#39;aaa&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">drives</span>()
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">byDriveId</span>(<span style="color:#e6db74">&#39;bbb&#39;</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">....</span>
+</span></span></code></pre></div><p>但實際上串不下去….</p>
+<p><img alt="Screenshot 2026-01-08 at 16.40.26.png" src="2026-01-15-microsoft-graph-api-for-accessing-excel/Screenshot-2026-01-08_at_16.40.26.png"></p>
+
+        </div>
+
+        
+        
+<div class="post-copyright">
+  <p class="copyright-item">
+    <span class="item-title">Author</span>
+    <span class="item-content">absszero</span>
+  </p>
+  <p class="copyright-item">
+    <span class="item-title">LastMod</span>
+    <span class="item-content">
+      2026-01-15
+      
+    </span>
+  </p>
+  
+  <p class="copyright-item">
+    <span class="item-title">License</span>
+    <span class="item-content"><a rel="license noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank">CC BY-NC-ND 4.0</a></span>
+  </p>
+</div>
+
+
+
+        
+        
+
+
+        <footer class="post-footer">
+          
+
+
+          
+          <nav class="post-nav">
+            
+            
+              <a class="next" href="/post/2025-10-26_spa-depolyment-static-resources-management/">
+                <span class="next-text nav-default">SPA 部署，新舊版靜態資源管理</span>
+                <span class="prev-text nav-mobile">Next</span>
+                
+                <i class="iconfont">
+                  <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="18" height="18">
+  <path d="M332.091514 74.487481l-75.369571 89.491197c-10.963703 12.998035-10.285251 32.864502 1.499144 44.378743l286.278095 300.375162L266.565125 819.058374c-11.338233 12.190647-11.035334 32.285311 0.638543 44.850487l80.46666 86.564541c11.680017 12.583596 30.356378 12.893658 41.662889 0.716314l377.434212-421.426145c11.332093-12.183484 11.041474-32.266891-0.657986-44.844348l-80.46666-86.564541c-1.772366-1.910513-3.706415-3.533476-5.750981-4.877077L373.270379 71.774697C361.493148 60.273758 343.054193 61.470003 332.091514 74.487481z"></path>
+</svg>
+
+                </i>
+              </a>
+          </nav>
+        </footer>
+      </article>
+
+      
+      
+
+
+      
+      
+
+  
+
+  
+  
+
+  
+  
+
+  
+
+  
+
+    
+
+  
+
+  
+
+
+    </div>
+
+    
+    <nav class="toc" id="toc">
+    <div class="toc-title">Table of Contents</div>
+    <div class="toc-content custom-scrollbar">
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#取得-application-client-id-以及-directory-tenant-id">取得 Application (client) ID 以及 Directory (tenant) ID</a></li>
+    <li><a href="#申請憑證金鑰">申請憑證金鑰</a></li>
+    <li><a href="#要求權限">要求權限</a></li>
+    <li><a href="#目前為止">目前為止</a></li>
+  </ul>
+
+  <ul>
+    <li><a href="#graph-explorer">Graph Explorer</a></li>
+    <li><a href="#取得-site-id">取得 Site ID</a></li>
+    <li><a href="#查看文件權限以及分享情況">查看文件權限以及分享情況</a></li>
+    <li><a href="#授權企業應用程式存取">授權企業應用程式存取</a></li>
+  </ul>
+
+  <ul>
+    <li><a href="#前菜">前菜</a></li>
+    <li><a href="#主餐">主餐</a></li>
+    <li><a href="#甜點">甜點</a>
+      <ul>
+        <li><a href="#將資料附加到-excel">將資料附加到 Excel</a></li>
+      </ul>
+    </li>
+    <li><a href="#表格結構化參照">表格結構化參照</a></li>
+  </ul>
+</nav>
+    </div>
+  </nav>
+
+
+  </div>
+
+      </main>
+
+      <footer id="footer" class="footer">
+        <div class="icon-links">
+  
+  
+    <a href="https://www.github.com/absszero" rel="me noopener" class="iconfont"
+      title="github"  target="_blank"
+      >
+      <svg class="icon" style="" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="36" height="36">
+  <path d="M512 12.672c-282.88 0-512 229.248-512 512 0 226.261333 146.688 418.133333 350.08 485.76 25.6 4.821333 34.986667-11.008 34.986667-24.618667 0-12.16-0.426667-44.373333-0.64-87.04-142.421333 30.890667-172.458667-68.693333-172.458667-68.693333C188.672 770.986667 155.008 755.2 155.008 755.2c-46.378667-31.744 3.584-31.104 3.584-31.104 51.413333 3.584 78.421333 52.736 78.421333 52.736 45.653333 78.293333 119.850667 55.68 149.12 42.581333 4.608-33.109333 17.792-55.68 32.426667-68.48-113.706667-12.8-233.216-56.832-233.216-253.013333 0-55.893333 19.84-101.546667 52.693333-137.386667-5.76-12.928-23.04-64.981333 4.48-135.509333 0 0 42.88-13.738667 140.8 52.48 40.96-11.392 84.48-17.024 128-17.28 43.52 0.256 87.04 5.888 128 17.28 97.28-66.218667 140.16-52.48 140.16-52.48 27.52 70.528 10.24 122.581333 5.12 135.509333 32.64 35.84 52.48 81.493333 52.48 137.386667 0 196.693333-119.68 240-233.6 252.586667 17.92 15.36 34.56 46.762667 34.56 94.72 0 68.522667-0.64 123.562667-0.64 140.202666 0 13.44 8.96 29.44 35.2 24.32C877.44 942.592 1024 750.592 1024 524.672c0-282.752-229.248-512-512-512"></path>
+</svg>
+
+    </a>
+
+
+<a href="https://absszero.github.io/index.xml" rel="noopener alternate" type="application/rss&#43;xml"
+    class="iconfont" title="rss" target="_blank">
+    <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="30" height="30">
+  <path d="M819.157333 1024C819.157333 574.592 449.408 204.8 0 204.8V0c561.706667 0 1024 462.293333 1024 1024h-204.842667zM140.416 743.04a140.8 140.8 0 0 1 140.501333 140.586667A140.928 140.928 0 0 1 140.074667 1024C62.72 1024 0 961.109333 0 883.626667s62.933333-140.544 140.416-140.586667zM678.784 1024h-199.04c0-263.210667-216.533333-479.786667-479.744-479.786667V345.173333c372.352 0 678.784 306.517333 678.784 678.826667z"></path>
+</svg>
+
+  </a>
+  
+</div>
+
+<div class="copyright">
+  <span class="power-by">
+    Powered by <a class="hexo-link" href="https://gohugo.io">Hugo</a>
+  </span>
+  <span class="division">|</span>
+  <span class="theme-info">
+    Theme - <a class="theme-link" href="https://github.com/xianmin/hugo-theme-jane">Jane</a>
+  </span>
+
+  <span class="copyright-year">
+    &copy;
+    
+      2019 -
+    2026
+    <span class="heart">
+      
+      <i class="iconfont">
+        <svg class="icon" viewBox="0 0 1025 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="14" height="14">
+  <path d="M1000.1 247.9c-15.5-37.3-37.6-70.6-65.7-98.9-54.4-54.8-125.8-85-201-85-85.7 0-166 39-221.4 107.4C456.6 103 376.3 64 290.6 64c-75.1 0-146.5 30.4-201.1 85.6-28.2 28.5-50.4 61.9-65.8 99.3-16 38.8-24 79.9-23.6 122.2 0.7 91.7 40.1 177.2 108.1 234.8 3.1 2.6 6 5.1 8.9 7.8 14.9 13.4 58 52.8 112.6 102.7 93.5 85.5 209.9 191.9 257.5 234.2 7 6.1 15.8 9.5 24.9 9.5 9.2 0 18.1-3.4 24.9-9.5 34.5-30.7 105.8-95.9 181.4-165 74.2-67.8 150.9-138 195.8-178.2 69.5-57.9 109.6-144.4 109.9-237.3 0.1-42.5-8-83.6-24-122.2z"
+   fill="#8a8a8a"></path>
+</svg>
+
+      </i>
+    </span><span class="author">
+        absszero
+        
+      </span></span>
+
+  
+  
+
+  
+</div>
+
+      </footer>
+
+      <div class="button__back-to-top">
+        <a href="#back-to-top">
+          <i class="iconfont">
+            
+            <svg class="icon" viewBox="0 0 1024 1024" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="35" height="35">
+  <path d="M510.866688 227.694839 95.449397 629.218702l235.761562 0-2.057869 328.796468 362.40389 0L691.55698 628.188232l241.942331-3.089361L510.866688 227.694839zM63.840492 63.962777l894.052392 0 0 131.813095L63.840492 195.775872 63.840492 63.962777 63.840492 63.962777zM63.840492 63.962777"></path>
+</svg>
+
+          </i>
+        </a>
+      </div>
+    </div>
+    
+<script type="text/javascript" src="/lib/jquery/jquery.min.js"></script>
+  <script type="text/javascript" src="/lib/slideout/slideout-1.0.1.min.js"></script>
+
+
+
+
+<script type="text/javascript" src="/js/main.371305d7f17a1558f54cbbe1ae38cfe1becdedc44ef0b2e9af834df8410a86ab.js" integrity="sha256-NxMF1/F6FVj1TLvhrjjP4b7N7cRO8LLpr4NN&#43;EEKhqs=" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+  
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe.min.js"></script>
+    <script type="text/javascript" src="/lib/photoswipe/photoswipe-ui-default.min.js"></script>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
