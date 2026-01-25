@@ -171,7 +171,7 @@ Excel 提供一個優雅管理儲存格的功能  `Table`。
 
 它可以讓你的一群儲存格有自己的標題列，並且方便做計算、過濾等功能。
 
-但對於開發最重要的，每一個表格有一個名稱。[我們可以指定名稱](https://yourcompany.sharepoint.com/:x:/r/sites/your_site/_layouts/15/Doc.aspx?sourcedoc=%7BCA28F008-BF39-49FC-8DC2-63811281319C%7D&file=%E6%A5%AD%E5%8B%99%E8%A8%98%E9%BB%9E%E7%A8%BD%E6%A0%B8%E8%A1%A8%20-%20%E6%B8%AC%E8%A9%A6.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1)，將資料自動地插入表格，而不用指定儲存格的位置！
+但對於開發最重要的，每一個表格有一個名稱。我們可以指定名稱將資料自動地插入表格，而不用指定儲存格的位置！
 
 # API 呼叫操作
 
@@ -198,11 +198,11 @@ $tokenRequestContext = new ClientCredentialContext(
 $client = new GraphServiceClient($tokenRequestContext);
 
 // 假設你要存取的 API
-// GET https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables('MyTable')
+// GET https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/我的檔案.xlsx:/workbook/tables('MyTable')
 
 $client
 ->sites()
-->withUrl("https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables('MyTable')")
+->withUrl("https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/我的檔案.xlsx:/workbook/tables('MyTable')")
 ->get()
 ->wait();
 ```
@@ -214,7 +214,7 @@ $client
 ```php
 $requestInfo = new RequestInformation();
 $requestInfo->httpMethod = HttpMethod::GET;
-$requestInfo->setUri("https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/業務稽核表 - 正式.xlsx:/workbook/tables('MyTable')");
+$requestInfo->setUri("https://graph.microsoft.com/v1.0/sites/b623461c-40cd-893f-a6d5-12341ed52f95/drive/root:/我的檔案.xlsx:/workbook/tables('MyTable')");
 
 $response = $client
 	->getRequestAdapter()
