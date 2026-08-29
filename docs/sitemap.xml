@@ -2,21 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
-    <loc>https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/</loc>
-    <lastmod>2026-01-15T13:59:48+08:00</lastmod>
+    <loc>https://absszero.github.io/post/2026-08-29_a-casual-guide-to-breaking-captcha-text-recognition/</loc>
+    <lastmod>2026-08-29T12:21:32+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://absszero.github.io/post/</loc>
-    <lastmod>2026-01-15T13:59:48+08:00</lastmod>
+    <lastmod>2026-08-29T12:21:32+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <url>
     <loc>https://absszero.github.io/</loc>
+    <lastmod>2026-08-29T12:21:32+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <url>
+    <loc>https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/</loc>
     <lastmod>2026-01-15T13:59:48+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

@@ -6,8 +6,15 @@
     <description>Recent content in Posts on 黑書記事</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Thu, 15 Jan 2026 13:59:48 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 29 Aug 2026 12:21:32 +0800</lastBuildDate>
     <atom:link href="https://absszero.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Casual Guide to Breaking CAPTCHA Text Recognition</title>
+      <link>https://absszero.github.io/post/2026-08-29_a-casual-guide-to-breaking-captcha-text-recognition/</link>
+      <pubDate>Sat, 29 Aug 2026 12:21:32 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2026-08-29_a-casual-guide-to-breaking-captcha-text-recognition/</guid>
+      <description>由於要整合一個沒有 API 的服務，需要簡單地通過驗證碼。所以研究了一下如何處理文字型的驗證碼。我們會經過四個步驟： 圖片轉灰階 圖片轉二值化（黑白） 圖</description>
+    </item>
     <item>
       <title>Microsoft Graph API 存取 Excel</title>
       <link>https://absszero.github.io/post/2026-01-15-microsoft-graph-api-for-accessing-excel/</link>
@@ -140,13 +147,6 @@
       <pubDate>Tue, 26 Dec 2023 20:45:34 +0800</pubDate>
       <guid>https://absszero.github.io/post/2023-12-26_develop-in-docker/</guid>
       <description>sDart Docker 在產品容器化使用確實方便，但在思索怎麼用在開發環境遇到的第一個難題是太慢。Docker Desktop 啟動速度慢，每次開啟心裡就開始計時到底要多久。看</description>
-    </item>
-    <item>
-      <title>Laravl Goto 在新視窗開啟所有語系檔</title>
-      <link>https://absszero.github.io/post/2023-12-22_laravel-goto-open-all-lanaguage-files/</link>
-      <pubDate>Fri, 22 Dec 2023 10:17:33 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-12-22_laravel-goto-open-all-lanaguage-files/</guid>
-      <description>十月的時候我從 Github 收到一個功能請求，希望能夠在 Laravel Goto for Sublime Text 實現選取語系的 key ，然後開啟所有對應語系檔在新視窗上面。實作過程並不特別困難。原理是檢索</description>
     </item>
   </channel>
 </rss>
