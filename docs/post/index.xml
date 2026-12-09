@@ -6,8 +6,15 @@
     <description>Recent content in Posts on 黑書記事</description>
     <generator>Hugo</generator>
     <language>en</language>
-    <lastBuildDate>Sat, 29 Aug 2026 12:21:32 +0800</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 19:07:32 +0800</lastBuildDate>
     <atom:link href="https://absszero.github.io/post/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Creating a Zoom Webhook</title>
+      <link>https://absszero.github.io/post/2026-12-09_creating-a-zoom-webhook/</link>
+      <pubDate>Wed, 09 Dec 2026 19:07:32 +0800</pubDate>
+      <guid>https://absszero.github.io/post/2026-12-09_creating-a-zoom-webhook/</guid>
+      <description>長期以來偶有老師進錯會議室或者未進入會議室的情況。而營運端很難直接察覺到這件事情。但藉由 Zoom Webhook 可以有效的發現這件事情，並且快速地做出相應處理。</description>
+    </item>
     <item>
       <title>A Casual Guide to Breaking CAPTCHA Text Recognition</title>
       <link>https://absszero.github.io/post/2026-08-29_a-casual-guide-to-breaking-captcha-text-recognition/</link>
@@ -140,13 +147,6 @@
       <pubDate>Sat, 06 Jan 2024 11:08:07 +0800</pubDate>
       <guid>https://absszero.github.io/post/2024-01-06_phead/</guid>
       <description>結果在此： https://github.com/absszero/phead/ 開發 API 的節奏大致底定。開立路由、建立控制器、建立 Model、表現層以及撰寫相關測試。由於過程諸多類似，想必一定有可以簡化的方法。</description>
-    </item>
-    <item>
-      <title>Develop in Docker</title>
-      <link>https://absszero.github.io/post/2023-12-26_develop-in-docker/</link>
-      <pubDate>Tue, 26 Dec 2023 20:45:34 +0800</pubDate>
-      <guid>https://absszero.github.io/post/2023-12-26_develop-in-docker/</guid>
-      <description>sDart Docker 在產品容器化使用確實方便，但在思索怎麼用在開發環境遇到的第一個難題是太慢。Docker Desktop 啟動速度慢，每次開啟心裡就開始計時到底要多久。看</description>
     </item>
   </channel>
 </rss>
